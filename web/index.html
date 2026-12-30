@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#000000">
+<script>/* an Android (touch) device, or ?mobile=1: the game only plays in widescreen there. ?mobile=0 forces the desktop layout. */
+(function () { var q = new URLSearchParams(location.search), m = q.has("mobile") ? q.get("mobile") !== "0" : (matchMedia("(pointer:coarse)").matches || /Android/i.test(navigator.userAgent)); window.__mobile = m; document.documentElement.classList.toggle("mob", m);
+  if (m && !/LureApp/.test(navigator.userAgent)) { var once = function () { document.removeEventListener("pointerup", once, true); try { var f = document.documentElement.requestFullscreen ? document.documentElement.requestFullscreen() : null; Promise.resolve(f).then(function () { return screen.orientation && screen.orientation.lock && screen.orientation.lock("landscape"); }).catch(function () {}); } catch (e) {} }; document.addEventListener("pointerup", once, true); }
+})();</script>
+<title>Lure of the Temptress Retold (unofficial)</title>
+<style>
+ @font-face{font-family:"Lure Book";src:url(fonts/P052-Roman.otf);font-weight:400;font-display:block;ascent-override:96%;descent-override:27%;line-gap-override:0%}
+ @font-face{font-family:"Lure Book";src:url(fonts/P052-Bold.otf);font-weight:600 700;font-display:block;ascent-override:96%;descent-override:27%;line-gap-override:0%}
+ @font-face{font-family:"Lure Book";src:url(fonts/P052-Italic.otf);font-style:italic;font-display:block;ascent-override:96%;descent-override:27%;line-gap-override:0%}
+ :root{--book:"Lure Book","Palatino Linotype",Palatino,P052,"Book Antiqua",Georgia,serif}      /* the lettering of the menus, the spoken lines and the map (licence: fonts/LICENSE-P052.txt) */
+ html,body{margin:0;background:#111;color:#ddd;font:16px var(--book)} #bar,#info{font:14px system-ui,sans-serif}
+ html.final #bar,html.final #info{display:none}      /* the finished game: no developer bar (make_standalone.py --final) */
+ #wrap{max-width:min(1280px,calc((100vh - 16px) * 5 / 3));margin:0 auto;padding:8px}
+ canvas{width:100%;height:auto;display:block;background:#000;image-rendering:auto;cursor:crosshair}
+ #bar{display:flex;gap:12px;align-items:center;min-height:2.4em;padding:6px 2px;flex-wrap:wrap}
+ #status{color:#e8c070;font-weight:600;min-width:10em} #msg{flex:1 1 380px}
+ button,label{font:inherit} button{background:#333;color:#ddd;border:1px solid #555;padding:3px 10px;border-radius:4px;cursor:pointer}
+ small{color:#888}
+ #talk button{display:block;width:100%;text-align:left;margin:2px 0;background:#222;color:#e8c070}
+ #talk{box-sizing:border-box;max-height:calc(100% - 12px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch}      /* a long list of things to say or Tell options scrolls inside the picture */
+ @media (pointer:coarse){#talk button{padding:11px 10px;font-size:17px}}
+ /* widescreen Android: the picture fills the screen height (5:3, centred, black bars at the sides on a longer screen) and nothing else is on the page */
+ html.mob,html.mob body{height:100%;margin:0;overflow:hidden;background:#000;overscroll-behavior:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+ html.mob #wrap{position:fixed;inset:0;max-width:none;padding:0;margin:0}           /* pinned to the visible screen */
+ html.mob #stage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:min(100%,60vw);aspect-ratio:5/3}      /* centred both ways; engine.js layoutStage() sets exact pixel sizes from the real viewport */
+ html.mob #stage canvas{width:100%;height:100%;touch-action:manipulation}
+ html.mob #bar,html.mob #info{display:none}
+ html.mob #settingsPanel #artBtn,html.mob #settingsPanel #spd{display:none}      /* no Graphics or Speed on a phone: always the updated graphics, always normal speed (engine.js ART, SPEED) */
+ #rotate{display:none;position:fixed;inset:0;z-index:1000;background:#000;color:#e8c070;align-items:center;justify-content:center;text-align:center;font:19px var(--book);padding:24px;flex-direction:column;gap:12px}
+ #rotate b{font-size:46px;line-height:1}
+ @media (orientation:portrait){html.mob #rotate{display:flex}}
+html.mob #msgbox .tb[data-kind="desc"]{position:fixed;left:50%;top:6px;transform:translateX(-50%);box-sizing:border-box;width:max-content;max-width:calc(100% - 104px);font-size:15.5px;text-wrap:balance}      /* a phone: the description of a room lies across the top of the picture, between the cog and the satchel, so that Diermot and the floor stay in view (fixed = within #stage, which has a transform) */
+ @media (pointer:coarse){#loadMenu button,#introSkip{min-height:44px} #introTitle button{min-height:40px;position:relative} #introTitle button::after{content:"";position:absolute;inset:-6px -4px}}
+html.film #settingsWrap,html.film #satchelWrap{visibility:hidden}
+ #deathAsk{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);z-index:55;box-sizing:border-box;width:max-content;max-width:92%;padding:.6em 1em;text-align:center;background:rgba(20,10,0,.92);color:#f0d080;border:2px solid #8a6a2a;border-radius:8px;font-family:var(--book);font-size:18px} #deathAsk .row{display:flex;gap:.8em;justify-content:center;margin-top:.5em} #deathAsk button{min-height:44px;padding:0 1.1em;font-size:17px;white-space:nowrap}
+</style></head><body><div id="wrap">
+<div id="stage" style="position:relative"><canvas id="c"></canvas><div id="talk" style="display:none;position:absolute;left:48px;top:6px;right:56px;background:rgba(0,0,0,.82);padding:6px;border-radius:6px;z-index:42;"></div></div>
+<div id="inv" style="display:flex;gap:6px;align-items:center;padding:2px 0;flex-wrap:wrap;font-size:13px"></div>
+<div id="verbs" style="display:flex;gap:6px;padding:6px 0;flex-wrap:wrap"></div>
+<div id="bar"><span id="status"></span><span id="msg"></span>
+ <label><input type="checkbox" id="dbg"> hotspots</label><label>sounds <select id="asrc"><option value="amiga">Amiga samples</option><option value="adlib">DOS AdLib</option></select></label> <button id="snd">enable audio</button></div>
+<small id="info"></small>
+</div><div id="rotate"><b>&#8635;</b><div>Please turn your device sideways.<br>This game plays in widescreen.</div></div><script>document.write('<script src="version.js?'+Date.now()+'"><\/script><script src="pause.js?'+Date.now()+'"><\/script><script src="webaudio.js?'+Date.now()+'"><\/script><script src="intro.js?'+Date.now()+'"><\/script><script src="engine.js?'+Date.now()+'"><\/script><script src="world.js?'+Date.now()+'"><\/script><script src="npc.js?'+Date.now()+'"><\/script><script src="hints.js?'+Date.now()+'"><\/script><script src="goewin.js?'+Date.now()+'"><\/script><script src="tell.js?'+Date.now()+'"><\/script><script src="ambience.js?'+Date.now()+'"><\/script><script src="rooms.js?'+Date.now()+'"><\/script><script src="map.js?'+Date.now()+'"><\/script>')</script></body></html>

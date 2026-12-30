@@ -1,0 +1,19 @@
+plugins { id 'com.android.application' }
+def gameVersion = (file("$rootDir/../web/version.js").text =~ /GAME_VERSION = '(\d\d)\.(\d\d)\.(\d+)'/)[0]          // YY.MM.minor, written only in web/version.js
+android {
+    namespace 'app.lure.web'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'app.lure.web'
+        minSdk 21
+        targetSdk 34
+        versionCode gameVersion[1].toInteger() * 100000 + gameVersion[2].toInteger() * 1000 + gameVersion[3].toInteger()          // 26.12.0 -> 2612000: always rises
+        versionName "${gameVersion[1]}.${gameVersion[2]}.${gameVersion[3]}"
+    }
+    buildTypes { release { minifyEnabled false; signingConfig signingConfigs.debug } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    lint { checkReleaseBuilds false }
+    dependenciesInfo { includeInApk false }
+    androidResources { noCompress 'ogg', 'png', 'json', 'js' }          // assets are served to the web view as they are (the audio needs byte ranges)
+    packagingOptions { resources { excludes += ['META-INF/*'] } }
+}

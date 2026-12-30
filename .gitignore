@@ -1,0 +1,34 @@
+# the player's own disks: never put these in the repository
+/game/dos/*
+/game/amiga/*
+!/game/dos/README.txt
+!/game/amiga/README.txt
+*.adf
+*.vga
+*.ega
+*.exe
+# no screenshots, videos or sounds of the game either
+*.png
+*.jpg
+*.gif
+*.mp4
+*.webm
+*.ogg
+*.wav
+# everything made from them
+/web/assets/
+/web/handdrawn/
+/build/
+/dist/
+/android/app/src/main/assets/
+/android/app/src/main/res/mipmap-*/*.png
+/android/app/src/main/res/drawable-nodpi/
+# working files
+/.venv/
+__pycache__/
+/android/.gradle/
+/android/build/
+/android/app/build/
+/android/local.properties
+*.keystore
+*.jks
