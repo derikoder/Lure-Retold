@@ -230,5 +230,5 @@ for t in ((-30,153,3),(-17,155,3),(-25,156,2),(4,158,2),(67,180,4),(75,183,4),(8
 path([(144,128),(148,134),(152,141),(155,146),(155,149)],1,'DB')                    # Castle Wall -south-> Blackfriars Row
 os.makedirs(f'{web}/assets/map', exist_ok=True); im.save(f'{web}/assets/map/town.png')
 # the marker on the map: Diermot's head, cut out of his repainted sheet (frame 34, he looks at us)
-f = Image.open(f'{web}/handdrawn/room1/sprite_03e8.png').convert('RGBA'); k = f.width // (36 * 32); f = f.crop((34 * 32 * k, 0, 35 * 32 * k, 48 * k)); b = f.getbbox(); cx = (b[0] + b[2]) // 2; s = 14 * k; y = b[1] - int(1.5 * k)
+f = Image.open(f'{web}/updated/room1/sprite_03e8.png').convert('RGBA'); k = f.width // (36 * 32); f = f.crop((34 * 32 * k, 0, 35 * 32 * k, 48 * k)); b = f.getbbox(); cx = (b[0] + b[2]) // 2; s = 14 * k; y = b[1] - int(1.5 * k)
 f.crop((cx - s // 2, y, cx - s // 2 + s, y + s)).save(f'{web}/assets/map/diermot.png')

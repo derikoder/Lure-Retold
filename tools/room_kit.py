@@ -48,7 +48,7 @@ def door_light(web, n, name, frames, at, o, rgb, soft=.55, most=9., lit=None):
     return np.concatenate(out, 1)
 def kept(web, n, name):
     """the sheet as it was painted last time (--room: only the room itself is painted again)"""
-    f = f'{web}/handdrawn/room{n}/sprite_{name}.png'; return np.asarray(Image.open(f).convert('RGBA'), f32) / 255 if '--room' in sys.argv and os.path.exists(f) else None
+    f = f'{web}/updated/room{n}/sprite_{name}.png'; return np.asarray(Image.open(f).convert('RGBA'), f32) / 255 if '--room' in sys.argv and os.path.exists(f) else None
 def lathe(o, pts, R, lum=.6, seed=1, key=-.45, bands=(), RB=STEEL):
     """a turned or thrown vessel: pts = (height, middle, half width) from top to foot; light from the side `key`; bands = (height, thickness) of iron hoops"""
     ys_, xs_, ws = zip(*pts); c, x, y = win(min(a - b for a, b in zip(xs_, ws)) - 1, ys_[0] - 1, max(a + b for a, b in zip(xs_, ws)) + 1, ys_[-1] + 1); yy = np.clip(y, ys_[0], ys_[-1]); q = np.linspace(ys_[0], ys_[-1], 80); wq = np.convolve(np.pad(np.interp(q, ys_, ws), 4, 'edge'), np.ones(9) / 9, 'valid'); m, hw = np.interp(yy, ys_, xs_), np.maximum(np.interp(yy, q, wq), .1); u = np.clip((x - m) / hw, -1, 1); z = np.sqrt(1 - u * u); s = np.clip(.16 + .84 * np.maximum(u * key + z * .82, 0), 0, 1); hl = np.exp(-((u - key * .9) / .16) ** 2); g = 1 + .10 * tex(N3, x / 22 + seed, y / 9, 1.0) + .10 * tex(N1, x / 22 + seed, y / 22, .8); mk = sm((1 - np.abs((x - m) / hw)) * hw, -.05, .16) * sm(np.minimum(y - ys_[0], ys_[-1] - y), -.05, .15); lay(o, c, ramp(np.clip(lum * (s + .30 * hl) * g, 0, 1), R), mk)

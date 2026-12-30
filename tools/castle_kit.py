@@ -69,4 +69,4 @@ def flicker(web, n, name, frames, used):
     """how bright each frame of an original sprite is, against their mean"""
     a = np.asarray(Image.open(f'{web}/assets/room{n}/sprites/{name}.png').convert('RGB'), f32) / 255; w = a.shape[1] // frames; m = np.array([lum_(a[:, i * w:i * w + used]).mean() for i in range(frames)]); return m / m.mean()
 def glow(web, n, o, x, y, r, a, lamps, tint=(1.1, .95, .8)):
-    g = np.exp(-(((GX - x) / r) ** 2 + ((GY - y) / r) ** 2) * 2.2); dst = f'{web}/handdrawn/room{n}'; png(f'{dst}/glow.png', down(np.clip(o * g[..., None] * a * V(*tint), 0, 1))); m = json.load(open(f'{dst}/manifest.json')); m.update(glow='glow.png', lamps=lamps); json.dump(m, open(f'{dst}/manifest.json', 'w'), indent=1)
+    g = np.exp(-(((GX - x) / r) ** 2 + ((GY - y) / r) ** 2) * 2.2); dst = f'{web}/updated/room{n}'; png(f'{dst}/glow.png', down(np.clip(o * g[..., None] * a * V(*tint), 0, 1))); m = json.load(open(f'{dst}/manifest.json')); m.update(glow='glow.png', lamps=lamps); json.dump(m, open(f'{dst}/manifest.json', 'w'), indent=1)

@@ -5,7 +5,7 @@ copied. They bring no description of their own: the game then uses the original'
 import os, shutil, sys
 SAME = {21: 27, 23: 27, 24: 27, 22: 8, 25: 8}
 def main():
-    H = f'{sys.argv[1]}/handdrawn'
+    H = f'{sys.argv[1]}/updated'
     for n, src in SAME.items():
         shutil.rmtree(f'{H}/room{n}', ignore_errors=True)
         if '--clear' not in sys.argv: shutil.copytree(f'{H}/room{src}', f'{H}/room{n}'); print('room', n, 'as room', src)

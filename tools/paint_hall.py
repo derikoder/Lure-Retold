@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Usage: paint_hall.py <web_dir> <45|46> [--keep file.npy]    Paints the dining hall for the hand-drawn set. Rooms 45 and 46 are two views of one long hall: room 46 begins where room 45 ends, so everything is placed in
+"""Usage: paint_hall.py <web_dir> <45|46> [--keep file.npy]    Paints the dining hall for the updated set. Rooms 45 and 46 are two views of one long hall: room 46 begins where room 45 ends, so everything is placed in
 hall coordinates (room 45's own; room 46 = +320) and drawn by the same code. The Skorl are the original's (hall_cast.py). 0437 belongs to sprite_finish.py. Notes: notes/art_direction_rooms.md."""
 from castle_kit import *
 from floor_kit import pave

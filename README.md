@@ -4,7 +4,7 @@ A fan project that builds a new version of Revolution Software's 1992 adventure 
 
 - a new game engine written for the web, following the original's own scripts
 - **the Amiga version's music and sound**: recordings of doors, fire, water and laughter, where the DOS version has only the tones of an AdLib card ([where each sound comes from](docs/sounds.md))
-- every room repainted at four times the size, traced from the original pictures
+- updated graphics: every room at four times the size, traced from the original pictures
 - a map of the town, and five new alley scenes to go with it ([you can keep the original ones](#new-or-original-alleys))
 - the original story, conversations, puzzles and characters
 
@@ -144,7 +144,7 @@ The app is signed with a key that is made on your computer the first time (`~/.a
 | `... failed` | The end of the step's log is shown; the whole log is in `build/logs`. Run the same command again to go on. |
 | The computer runs out of memory | `./build.sh linux --jobs 1` does one step at a time. |
 
-To start over, delete the folders `build`, `web/assets` and `web/handdrawn`.
+To start over, delete the folders `build`, `web/assets` and `web/updated`.
 
 ## What is not the same as the DOS game
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Usage: paint_gate.py <web_dir> [--keep file.npy] [--small | --room]    Paints Room 48 (the gate room) for the hand-drawn set: the room as a stage set (paint_stage.py), and its machinery (winch, chains, lever)
+"""Usage: paint_gate.py <web_dir> [--keep file.npy] [--small | --room]    Paints Room 48 (the gate room) for the updated set: the room as a stage set (paint_stage.py), and its machinery (winch, chains, lever)
 and torch flame. Notes: notes/art_direction_rooms.md."""
 import sys
 from paint_stage import *
@@ -100,7 +100,7 @@ def room(web):
     # where the machinery stands
     for p in ([(164, 127), (177, 127), (182, 132), (166, 132)], [(184, 159), (216, 159), (222, 165), (186, 165)], [(145, 160.6), (159, 160.6), (163, 165), (147, 165)]): under(o, p, .8, 1.2)
     G = lum_(pc.plan(rgb, o))[..., None]; mid = np.clip(o * G, 0, 1); G = G * mix(1, lum_(pc.plan(rgb, mid, s=3.0))[..., None], .75); o = calm(o * G) * (sm(GY, 2, 8) * sm(GY, 190, 182))[..., None]
-    finish_plain(s, web, 48, o, {}, lambda z: z, dict(ambient=.46, lights=[[41, 98, 70, .55], [140, 150, 95, .42]])); dst = f'{web}/handdrawn/room48'; g = np.exp(-(((GX - 41) / 90) ** 2 + ((GY - 98) / 90) ** 2) * 2.2); png(f'{dst}/glow.png', down(np.clip(o * g[..., None] * .24 * V(1.1, .95, .8), 0, 1))); m = json.load(open(f'{dst}/manifest.json')); m.update(glow='glow.png', lamps=[1100], boxes={'sprite_044c': list(FLAME), **{k: list(v) for k, v in HANG.items()}}); json.dump(m, open(f'{dst}/manifest.json', 'w'), indent=1)
+    finish_plain(s, web, 48, o, {}, lambda z: z, dict(ambient=.46, lights=[[41, 98, 70, .55], [140, 150, 95, .42]])); dst = f'{web}/updated/room48'; g = np.exp(-(((GX - 41) / 90) ** 2 + ((GY - 98) / 90) ** 2) * 2.2); png(f'{dst}/glow.png', down(np.clip(o * g[..., None] * .24 * V(1.1, .95, .8), 0, 1))); m = json.load(open(f'{dst}/manifest.json')); m.update(glow='glow.png', lamps=[1100], boxes={'sprite_044c': list(FLAME), **{k: list(v) for k, v in HANG.items()}}); json.dump(m, open(f'{dst}/manifest.json', 'w'), indent=1)
 
 # ---------------- the machinery ----------------
 def cut(draw, x0, y0, w, h):
@@ -176,7 +176,7 @@ def lever(o, tip, rod):
     p = V(152.9, 147.4); t = V(*tip); iron(tuple(p), tuple(t), 2.0, 7., 2.2, .22); b.oval(t[0], t[1] + .3, .95, .85, dk); b.oval(t[0], t[1] + .3, .72, .62, md); b.oval(t[0] - .2, t[1] + .1, .3, .24, hi)
     b.poly([(p[0] + (2.95 + .16 * n1(z * 2.2, 3)) * np.cos(z), p[1] + (2.9 + .16 * n1(z * 2.6, 1)) * np.sin(z)) for z in np.linspace(0, 6.1, 26)], dk); b.poly([(p[0] + (2.55 + .16 * n1(z * 2.2, 3)) * np.cos(z), p[1] + (2.5 + .16 * n1(z * 2.6, 1)) * np.sin(z)) for z in np.linspace(0, 6.1, 26)], md); b.oval(p[0] - .35, p[1] - .45, 1.5, 1.4, V(.275, .250, .228)); b.oval(*p, 1.15, 1.1, V(.026, .022, .020)); b.oval(p[0] - .1, p[1] - .1, .6, .55, V(.20, .18, .165)); o[:] = b.onto(o)
 def small_things(web):
-    dst = f'{web}/handdrawn/room48'; src = f'{web}/assets/room48/sprites'
+    dst = f'{web}/updated/room48'; src = f'{web}/assets/room48/sprites'
     png(f'{dst}/sprite_043a.png', np.concatenate([cut(lambda o: winch(o, f), 161, 99, 96, 64) for f in range(4)], 1))
     a = np.asarray(Image.open(f'{src}/043d.png').convert('RGBA')); out = []
     for f in range(8):

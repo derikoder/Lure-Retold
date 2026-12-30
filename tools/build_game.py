@@ -91,7 +91,7 @@ def memory():
 def main():
     a = sys.argv[1:]; old = '--original-alleys' in a; again = [k for k in a[a.index('--again') + 1:] if k != '--original-alleys'] if '--again' in a else []; plan(old)
     if '--list' in a: print('\n'.join(S)); return
-    for d in (DONE, LOGS, f'{B}/wav', f'{ROOT}/web/assets/amiga/music', f'{ROOT}/web/handdrawn'): os.makedirs(d, exist_ok=True)
+    for d in (DONE, LOGS, f'{B}/wav', f'{ROOT}/web/assets/amiga/music', f'{ROOT}/web/updated'): os.makedirs(d, exist_ok=True)
     unknown = [n for n in again if n not in S and n != 'all']
     if unknown: stop(f'No such step: {", ".join(unknown)}. "build_game.py --list" shows them all.')
     other = f"{DONE}/{'paint_lanes' if old else 'paint_original_alleys'}"                   # the other choice was built last time: rooms 21-25 have to be made again

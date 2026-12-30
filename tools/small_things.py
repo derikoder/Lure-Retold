@@ -28,13 +28,13 @@ ROPE = [(.075, .045, .022), (.19, .125, .060), (.34, .235, .120), (.50, .365, .2
 GOLD = [(.11, .070, .012), (.26, .175, .030), (.44, .310, .060), (.60, .440, .110), (.74, .57, .20)]
 def pack(F, w, h): c = F.c / np.maximum(F.a, 1e-3)[..., None]; c = mix(c, kuwahara(np.clip(c, 0, 1), 3), .75); return small(np.clip(c * .92, 0, 1), np.clip(F.a, 0, 1))[P * K:-P * K, P * K:-P * K]
 def cell(web):
-    d = f'{web}/handdrawn/room1'; m = json.load(open(f'{d}/manifest.json'))
+    d = f'{web}/updated/room1'; m = json.load(open(f'{d}/manifest.json'))
     for i, n, kind in ((0x40e, 4, 'flame'), (0x41a, 7, None), (0x41b, 4, None), (0x41c, 4, 'rat')):
         rgb, al = sk.load(f'{web}/assets/room1/sprites/{i:04x}.png'); c, a = sk.paint_character(rgb, al, n, seed=i, style='drawn') if kind == 'rat' else sk.paint_sprite(rgb, al, n, kind, seed=i, style='drawn')
         sk.save(f'{d}/sprite_{i:04x}.png', c, a); m['files'][f'sprite_{i:04x}'] = f'sprite_{i:04x}.png'
     m['light'] = dict(ambient=.36, lights=[[213, 106, 90, .80], [150, 150, 150, .15]]); json.dump(m, open(f'{d}/manifest.json', 'w'), indent=1)
 def guard_room(web):
-    d = f'{web}/handdrawn/'
+    d = f'{web}/updated/'
     F = Fig(16, 12); glass = [(.012, .026, .014), (.030, .070, .034), (.055, .125, .055), (.10, .205, .085), (.21, .34, .17)]; F.part([(2.0, 1.0, .72, 2.0, 4.2, .80), (2.0, 5.4, 1.85, 2.0, 9.4, 1.9)], glass, lambda x, y: .42 * g2(x, y, 3.0, 6.8, .28, 1.9) - .22 * g2(x, y, 1.6, 7.0, .8, 3) + .30 * g2(x, y, 2.35, 2.4, .18, 1.2), cut=lambda x, y: 11.0 - y); F.part([(1.4, .75, .42, 2.6, .75, .42)], ROPE); png(d + 'room3/sprite_2710.png', pack(F, 16, 12))
     F = Fig(16, 3); steel = [(.05, .05, .055), (.15, .15, .155), (.29, .285, .28), (.46, .45, .43), (.70, .68, .63)]; F.part([(5.0, .85, .62, 11.6, .85, .50), (11.6, .85, .50, 12.8, .7, .12)], steel, lambda x, y: -.30 * sm(y, .7, 1.2)); F.part([(.7, .8, .62, 3.8, .8, .55)], CHEST, lambda x, y: .16 * np.sin(x * 6)); F.part([(4.4, .3, .40, 4.4, 1.6, .40)], GOLD); png(d + 'room3/sprite_2713.png', pack(F, 16, 3))
 def main(): cell(sys.argv[1]); guard_room(sys.argv[1])

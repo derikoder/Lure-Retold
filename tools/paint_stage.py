@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stage sets for the hand-drawn rooms after 1 and 2: a room as a real space (floor, ceiling, back wall, two side walls that may splay), built from the perspective lines of the original, with
+"""Stage sets for the updated rooms after 1 and 2: a room as a real space (floor, ceiling, back wall, two side walls that may splay), built from the perspective lines of the original, with
 coursed masonry, arched doorways cut through the walls, timber and straw; lit, then painted with the brushes of room 1 (paint_cell.py). Used by paint_guard.py and paint_torture.py."""
 import json, os
 import numpy as np
@@ -135,7 +135,7 @@ def flames(x0, y0, box, tongues, frames=12):
 def finish(s, web, n, o, sprites, lamps, glow_at, after=None, light=None):
     """the painting takes its light from the original; layers in front, flicker and manifest"""
     from paint_rooms import original, edge
-    r, rgb, L = original(web, n); G = pc.plan(rgb, o); o = np.clip(o * G, 0, 1); G2 = pc.plan(rgb, o, s=3.0); o = np.clip(o * mix(1, G2, .75), 0, 1); y = (o * V(.3, .59, .11)).sum(-1); o[..., 2] = np.minimum(o[..., 2], y * 1.02 + .004); o = after(o) if after else o; dst = f'{web}/handdrawn/room{n}'; bg = down(o); png(f'{dst}/bg.png', bg)
+    r, rgb, L = original(web, n); G = pc.plan(rgb, o); o = np.clip(o * G, 0, 1); G2 = pc.plan(rgb, o, s=3.0); o = np.clip(o * mix(1, G2, .75), 0, 1); y = (o * V(.3, .59, .11)).sum(-1); o[..., 2] = np.minimum(o[..., 2], y * 1.02 + .004); o = after(o) if after else o; dst = f'{web}/updated/room{n}'; bg = down(o); png(f'{dst}/bg.png', bg)
     for k, im in L.items(): png(f'{dst}/{k}.png', np.dstack([bg, down(edge(np.asarray(im)[..., 3] > 127)[..., None])]))
     man = json.load(open(f'{dst}/manifest.json')); man['boxes'] = {}; man['light'] = light
     for k, (im, box) in sprites.items(): png(f'{dst}/{k}.png', im); man['files'][k] = k + '.png'; man['boxes'][k] = list(box)

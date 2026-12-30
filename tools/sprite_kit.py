@@ -78,7 +78,7 @@ def crisp(rgb, keep, ink=False):
     big = scale2x(scale2x(code)); A = (big > 0).astype(np.float32); v = big - 1
     col = np.stack([(v >> 16) & 255, (v >> 8) & 255, v & 255], -1).astype(np.float32) * A[..., None]
     line = None
-    if ink:                                                                            # hand-drawn style: flat colour with a thin darker edge round the figure (cel animation)
+    if ink:                                                                            # drawn style: flat colour with a thin darker edge round the figure (cel animation)
         rim = A * (1 - erode(A, 1))
         line = np.clip(gauss(rim, 0.6) * 1.4, 0, 1)
         grey = col.mean(-1, keepdims=True); col = np.clip(grey + (col - grey) * 1.18, 0, 255) * A[..., None]      # and slightly stronger colours
@@ -114,7 +114,7 @@ def flame(col, A, style=None):
     depth = gauss(A * fl, 4.0) * 0.55 + gauss(A * fl, 9.0) * 0.45                      # how far inside the flame a pixel is
     red = np.array([226, 84, 24], np.float32); orange = np.array([255, 158, 62], np.float32); hot = np.array([255, 240, 184], np.float32)
     t = smooth(depth, 0.25, 0.60)[..., None]; t2 = smooth(depth, 0.60, 0.92)[..., None]
-    if style == 'drawn': t = smooth(depth, 0.36, 0.42)[..., None]; t2 = smooth(depth, 0.70, 0.76)[..., None]      # hand-drawn: three flat bands of colour, as in cel animation
+    if style == 'drawn': t = smooth(depth, 0.36, 0.42)[..., None]; t2 = smooth(depth, 0.70, 0.76)[..., None]      # drawn: three flat bands of colour, as in cel animation
     ramp = (red * (1 - t) + orange * t) * (1 - t2) + hot * t2
     k = (0.9 if style == 'drawn' else 0.6) * fl[..., None]
     return col * (1 - k) + ramp * k

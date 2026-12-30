@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Usage: paint_kitchen.py <web_dir> [--keep file.npy]    Paints Room 43 (the kitchen) for the hand-drawn set. Notes: notes/art_direction_rooms.md. The fat, the tongs and the rats are left as they are."""
+"""Usage: paint_kitchen.py <web_dir> [--keep file.npy]    Paints Room 43 (the kitchen) for the updated set. Notes: notes/art_direction_rooms.md. The fat, the tongs and the rats are left as they are."""
 from castle_kit import *
 from floor_kit import pave
 STONE = ((0, (.010, .005, .001)), (.15, (.130, .058, .008)), (.34, (.262, .152, .042)), (.54, (.380, .265, .140)), (.76, (.490, .370, .245)), (1, (.625, .525, .405)))
@@ -115,5 +115,5 @@ def main():
     c, x, y = win(182, 58, 293, 130); o[c] = mix(o[c], np.clip(G0[c] * np.clip(lum_(blur(o[c], 40)) / (lum_(blur(G0[c], 40)) + 1e-3), .5, 1.3)[..., None], 0, 1), .35); o = door_side(stand_out(o)); o = grate(o, 0.); n = 'sprite_'
     fire = np.concatenate([pulse(grate(o.copy(), k / 8), 253, 113, 35, 41, q) for k, q in enumerate(1 + 1.0 * (flicker(web, 43, '0447', 8, 35) - 1))], 1); pot = np.concatenate([pulse(o, 240, 89, 41, 17, q) for q in 1 + .9 * (flicker(web, 43, '0448', 8, 41) - 1)], 1); stew = np.concatenate([crop(brew(o.copy(), k / 8), 250, 77, 21, 8) for k in range(8)], 1)
     al = lambda a: np.dstack([a, np.ones(a.shape[:2] + (1,), f32)]); finish_plain(None, web, 43, o, {n + '0447': (al(fire), (0, 0, 35, 41)), n + '0448': (al(pot), (0, 0, 41, 17)), n + '0449': (al(stew), (-3, -1, 21, 8))}, lambda z: z, dict(ambient=.44, lights=[[268, 124, 90, .60], [120, 90, 110, .22]])); glow(web, 43, o, 268, 122, 80, .30, [1095], (1.2, .92, .65)); from sprite_finish import sheet
-    for k in ('045e', '045f'): a = sheet(f'{web}/assets/room43/sprites/{k}.png', 9); a[..., :3] *= .55; png(f'{web}/handdrawn/room43/{n}{k}.png', a)
+    for k in ('045e', '045f'): a = sheet(f'{web}/assets/room43/sprites/{k}.png', 9); a[..., :3] *= .55; png(f'{web}/updated/room43/{n}{k}.png', a)
 if __name__ == '__main__': main()

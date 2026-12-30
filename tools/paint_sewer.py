@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Usage: paint_sewer.py <web_dir>    Paints Room 7 (the sewer outlet) for the hand-drawn set as a stage set (paint_stage.py). Notes: notes/art_direction_rooms.md. A corner in the open at night: no torch, a cold
+"""Usage: paint_sewer.py <web_dir>    Paints Room 7 (the sewer outlet) for the updated set as a stage set (paint_stage.py). Notes: notes/art_direction_rooms.md. A corner in the open at night: no torch, a cold
 even light from above. Diermot's fall (sprite_0416) belongs to sprite_finish.py and is left alone."""
 import sys
 from paint_stage import *
@@ -137,7 +137,7 @@ def calm(o):
 def finish_plain(s, web, n, o, sprites, after, light=dict(ambient=.62, lights=[[165, 105, 85, .40]])):
     """like finish(), for a picture whose light is already set"""
     from paint_rooms import original, edge
-    y = (o * V(.3, .59, .11)).sum(-1); o[..., 2] = np.minimum(o[..., 2], y * 1.06 + .006); o = after(o); L = original(web, n)[2]; dst = f'{web}/handdrawn/room{n}'; bg = down(o); png(f'{dst}/bg.png', bg)
+    y = (o * V(.3, .59, .11)).sum(-1); o[..., 2] = np.minimum(o[..., 2], y * 1.06 + .006); o = after(o); L = original(web, n)[2]; dst = f'{web}/updated/room{n}'; bg = down(o); png(f'{dst}/bg.png', bg)
     for k, im in L.items(): png(f'{dst}/{k}.png', np.dstack([bg, down(edge(np.asarray(im)[..., 3] > 127)[..., None])]))
     man = json.load(open(f'{dst}/manifest.json')); man['boxes'] = {}; [man.pop(k, None) for k in ('glow', 'lamps')]; man.update(shadows=True, scale=K, light=light)
     for k, (im, box) in sprites.items(): png(f'{dst}/{k}.png', im); man['files'][k] = k + '.png'; man['boxes'][k] = list(box)

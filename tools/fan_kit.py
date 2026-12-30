@@ -39,7 +39,7 @@ def rubble(o, rgb, reg, R, floor=26, join=5, small=4, gain=1.5, seed=3, reach=1.
     a = np.asarray(b.im.filter(ImageFilter.GaussianBlur(Q * .3)), f32)[..., 3] / 255; p = settle(p, a, rgb, 1.0, contrast, reach); w = sm(up(blur(reg.astype(f32), .7)), .3, .6)[..., None]; o[:] = o * (1 - w) + p * w; return po
 def close(web, n, o, sprites=None, light=None):
     """`finish`, but the people already in the folder stay in the list"""
-    f = f'{web}/handdrawn/room{n}/manifest.json'; old = json.load(open(f)).get('files', {}); finish(None, web, n, o, sprites, light=light); m = json.load(open(f)); [m['files'].setdefault(k, v) for k, v in old.items()]; json.dump(m, open(f, 'w'), indent=1)
+    f = f'{web}/updated/room{n}/manifest.json'; old = json.load(open(f)).get('files', {}); finish(None, web, n, o, sprites, light=light); m = json.load(open(f)); [m['files'].setdefault(k, v) for k, v in old.items()]; json.dump(m, open(f, 'w'), indent=1)
 from trace_kit import settle
 def line_of(b, pts, w, R, lum): b.line(pts, w + .35, ramp(np.array(lum * .12), R)); b.line(pts, w, ramp(np.array(lum), R)); b.line([(x - w * .22, y - w * .22) for x, y in pts], w * .35, ramp(np.array(min(lum * 1.7, 1.)), R))
 def filled(js, step):

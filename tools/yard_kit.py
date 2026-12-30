@@ -121,7 +121,7 @@ def hold(o, rgb, skip=None, r=2.6, a=.85, top=2.0, base=.0):
 def finish(s_, web, n, o, sprites=None, after=lambda o: o, light=None):
     """layers, sprites and manifest; the light is already set"""
     from paint_rooms import original, edge
-    o = np.clip(after(o), 0, 1).astype(f32); y = lum_(o)[..., None]; o = (o * sm(y, .010, .034)).astype(f32); L = original(web, n)[2]; dst = f'{web}/handdrawn/room{n}'; os.makedirs(dst, exist_ok=True); bg = down(o); png(f'{dst}/bg.png', bg); man = dict(scale=K, files={'bg': 'bg.png'}, shadows=True, boxes={}, light=light or dict(ambient=.8, lights=[]))
+    o = np.clip(after(o), 0, 1).astype(f32); y = lum_(o)[..., None]; o = (o * sm(y, .010, .034)).astype(f32); L = original(web, n)[2]; dst = f'{web}/updated/room{n}'; os.makedirs(dst, exist_ok=True); bg = down(o); png(f'{dst}/bg.png', bg); man = dict(scale=K, files={'bg': 'bg.png'}, shadows=True, boxes={}, light=light or dict(ambient=.8, lights=[]))
     for k, im in L.items(): png(f'{dst}/{k}.png', np.dstack([bg, down(edge(np.asarray(im)[..., 3] > 127)[..., None])])); man['files'][k] = k + '.png'
     for k, (im, box) in (sprites or {}).items():
         png(f'{dst}/{k}.png', im); man['files'][k] = k + '.png'

@@ -135,7 +135,7 @@ def main():
     if down_:            # the near chain passes in front of people: cut the front layer to the chain as drawn, not to the original's pixels
         from PIL import Image
         u0, v0, u1, v1 = NEAR; bl, wh = np.zeros_like(o), np.ones_like(o); links(bl, (u1, v1), (u0, v0), (.5, .5, .5), .3); links(wh, (u1, v1), (u0, v0), (.5, .5, .5), .3); cov = np.clip(1 - (wh - bl).mean(-1), 0, 1); k_ = Q // 4; cov = cov.reshape(cov.shape[0] // k_, k_, cov.shape[1] // k_, k_).mean((1, 3))
-        q = f'{web}/handdrawn/room49/fg.png'; im = np.array(Image.open(q).convert('RGBA')); yy, xx = np.mgrid[0:im.shape[0], 0:im.shape[1]] / 4.; near = (np.abs(xx - np.interp(yy, (v0, v1), (u0, u1))) < 7) & (yy > 80) & (xx < 283) & (xx > 130); im[..., 3] = np.where(near, (cov * 255).astype(np.uint8), im[..., 3]); Image.fromarray(im).save(q)
+        q = f'{web}/updated/room49/fg.png'; im = np.array(Image.open(q).convert('RGBA')); yy, xx = np.mgrid[0:im.shape[0], 0:im.shape[1]] / 4.; near = (np.abs(xx - np.interp(yy, (v0, v1), (u0, u1))) < 7) & (yy > 80) & (xx < 283) & (xx > 130); im[..., 3] = np.where(near, (cov * 255).astype(np.uint8), im[..., 3]); Image.fromarray(im).save(q)
         # room 49's own moving figures are written by sprite_finish.py: keep them listed
-        q = f'{web}/handdrawn/room49/manifest.json'; man = json.load(open(q)); man['files'].update({z[:-4]: z for z in sorted(os.listdir(f'{web}/handdrawn/room49')) if z.startswith('sprite_')}); json.dump(man, open(q, 'w'), indent=1)
+        q = f'{web}/updated/room49/manifest.json'; man = json.load(open(q)); man['files'].update({z[:-4]: z for z in sorted(os.listdir(f'{web}/updated/room49')) if z.startswith('sprite_')}); json.dump(man, open(q, 'w'), indent=1)
 if __name__ == '__main__': main()

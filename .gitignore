@@ -17,7 +17,7 @@
 *.wav
 # everything made from them
 /web/assets/
-/web/handdrawn/
+/web/updated/
 /build/
 /dist/
 /android/app/src/main/assets/

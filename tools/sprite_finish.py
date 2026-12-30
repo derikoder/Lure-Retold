@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Usage: sprite_finish.py <web_dir> --write      writes every character of the hand-drawn set (finish 2)
+"""Usage: sprite_finish.py <web_dir> --write      writes every character of the updated set (finish 2)
        sprite_finish.py <web_dir> <out.png>   comparison sheet. The original walking figures with nothing redrawn: 1 untouched, 2 edges smoothed (no colour added), 3 edges smoothed and neighbouring tones blended a little."""
 import sys, os, json
 import numpy as np
@@ -31,7 +31,7 @@ def sheet(src, n):
 # (room 42's Skorl, 0438, is written by paint_cellar.py: he has to be cut out of the black round him)
 FIXED = {1: ('03e8', '03ea'), 3: ('03ea',), 4: ('03e9', '0411'), 7: ('0416',), 12: ('0422',), 14: ('0427',), 28: ('041f',), 29: ('0420', '042b', '0442'), 31: ('03ef', '0426', '0428'), 32: ('0421', '0429'), 35: ('0436',), 44: ('03f2',), 45: ('0437',), 49: ('0444',)}
 def write(web):
-    save = lambda p, a: (os.makedirs(os.path.dirname(p), exist_ok=True), Image.fromarray((a * 255 + .5).astype(np.uint8)).save(p, optimize=True)); H = f'{web}/handdrawn'; ix = json.load(open(f'{H}/index.json')); n_ = 0
+    save = lambda p, a: (os.makedirs(os.path.dirname(p), exist_ok=True), Image.fromarray((a * 255 + .5).astype(np.uint8)).save(p, optimize=True)); H = f'{web}/updated'; ix = json.load(open(f'{H}/index.json')); n_ = 0
     for r, ids in FIXED.items():
         hs = {h['sprite'][8:12]: h for h in json.load(open(f'{web}/assets/room{r}/room.json'))['hotspots'] if h.get('sprite')}; m = f'{H}/room{r}/manifest.json'; man = json.load(open(m)) if os.path.exists(m) else dict(scale=4, files={}); todo = [(i, f'{i}.png', hs[i]['frames']) for i in ids]
         for i in ids:
@@ -49,7 +49,7 @@ def blend(a, s=1.15):
 FIN = (('1  Untouched', "the original's pixels, exactly", plain), ('2  Edges smoothed', 'same pixels and colours, no steps', smooth), ('3  Smoothed and blended', 'as 2, with softer shading', blend))
 def main():
     if '--write' in sys.argv: write(sys.argv[1]); return
-    web, out = sys.argv[1:3]; fr = (34, 0, 35); Z = 2; w, h = 128 * Z, 192 * Z; CW = len(fr) * 256 + 16; fnt = lambda s: ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', s); im = Image.new('RGB', (CW * 3, 70 + 3 * 400 + 500), (26, 22, 20)); d = ImageDraw.Draw(im); room = Image.open(f'{web}/handdrawn/room3/bg.png').convert('RGB')
+    web, out = sys.argv[1:3]; fr = (34, 0, 35); Z = 2; w, h = 128 * Z, 192 * Z; CW = len(fr) * 256 + 16; fnt = lambda s: ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', s); im = Image.new('RGB', (CW * 3, 70 + 3 * 400 + 500), (26, 22, 20)); d = ImageDraw.Draw(im); room = Image.open(f'{web}/updated/room3/bg.png').convert('RGB')
     for j, (name, sub, fn) in enumerate(FIN):
         x = j * CW; d.text((x + 12, 8), name, font=fnt(24), fill=(240, 220, 180)); d.text((x + 12, 42), sub, font=fnt(16), fill=(175, 160, 140)); c = room.crop((330, 330, 640, 570)).copy()
         for i, who in enumerate(SRC):

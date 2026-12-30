@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Usage: paint_cellar.py <web_dir>    Paints Room 42 (the wine cellar) for the hand-drawn set as a stage set (paint_stage.py). Notes: notes/art_direction_rooms.md. The Skorl (sprite_0438) belongs to
+"""Usage: paint_cellar.py <web_dir>    Paints Room 42 (the wine cellar) for the updated set as a stage set (paint_stage.py). Notes: notes/art_direction_rooms.md. The Skorl (sprite_0438) belongs to
 sprite_finish.py; the wine and the rats are left as they are."""
 import sys
 from paint_stage import *
@@ -152,6 +152,6 @@ def small_things(web):
             if (n == out).all(): break
             out = n
         q[out] = 0
-    png(f'{web}/handdrawn/room42/sprite_0438.png', sheet(Image.fromarray(a), 17))
-    for k, n, l in (('0457', 9, .62), ('045c', 9, .62), ('045d', 9, .62), ('0439', 14, 1.0)): a = sheet(f'{web}/assets/room42/sprites/{k}.png', n); a[..., :3] *= l; png(f'{web}/handdrawn/room42/sprite_{k}.png', a)
+    png(f'{web}/updated/room42/sprite_0438.png', sheet(Image.fromarray(a), 17))
+    for k, n, l in (('0457', 9, .62), ('045c', 9, .62), ('045d', 9, .62), ('0439', 14, 1.0)): a = sheet(f'{web}/assets/room42/sprites/{k}.png', n); a[..., :3] *= l; png(f'{web}/updated/room42/sprite_{k}.png', a)
 if __name__ == '__main__': small_things(sys.argv[1]) if '--small' in sys.argv else (main(), small_things(sys.argv[1]))

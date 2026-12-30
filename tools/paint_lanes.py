@@ -109,7 +109,7 @@ def pillar(o, M, x0, x1, y0, y1, seed, L=.46, tilt=0.):
     old_wall(o, q, li, M['stone'], seed=seed, gain=1.25, round_=1.6); old_wall(o, [[(x0 - 2, y0 - 4.6), (x1 + 2, y0 - 4.2), (x1 + 2, y0 + .4), (x0 - 2, y0)]], li * 1.2, M['stone'], seed=seed + 1, gain=1.25); old_wall(o, [[(x0 + 2, y0 - 9), ((x0 + x1) / 2, y0 - 12), (x1 - 2, y0 - 8.6), (x1 - .5, y0 - 4.4), (x0 + .5, y0 - 4.4)]], li * 1.2, M['stone'], seed=seed + 2, gain=1.25)
 def ends(o, x0, x1, w=30): o *= (.10 + .90 * sm(GX + 5 * tex(N1, GX / 40, GY / 40, 1.), x0, x0 + w) * sm(-GX + 5 * tex(N2, GX / 40, GY / 40, 1.), -x1, -x1 + w))[..., None]
 def save(n, o, cover=None, lights=None, desc=None):
-    dst = f'{WEB}/handdrawn/room{n}'; os.makedirs(dst, exist_ok=True); man = dict(scale=K, files={'bg': 'bg.png'}, shadows=True, boxes={}, light=dict(ambient=.88, lights=lights or []), desc=desc)
+    dst = f'{WEB}/updated/room{n}'; os.makedirs(dst, exist_ok=True); man = dict(scale=K, files={'bg': 'bg.png'}, shadows=True, boxes={}, light=dict(ambient=.88, lights=lights or []), desc=desc)
     ends(o, *DARK[n]); a = cover
     y = lum_(o)[..., None]; o = np.clip(o * sm(y, .010, .034), 0, 1).astype(f32); bg = down(o); png(f'{dst}/bg.png', bg)
     if n in (21, 23): man['cover'] = [5, 5, 17]

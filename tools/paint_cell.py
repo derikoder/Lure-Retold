@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Usage: paint_cell.py <web_dir> [--preview file.png]
-Paints Room 1 (the cell) for the hand-drawn set, web/handdrawn/room1/. Not a filter over the original pixels: the cell is built as a stage set in the original's own perspective, lit, and
+Paints Room 1 (the cell) for the updated set, web/updated/room1/. Not a filter over the original pixels: the cell is built as a stage set in the original's own perspective, lit, and
 painted. Art direction: notes/art_direction_room1.md. numpy + Pillow.
 
 Space: the original is a one-point perspective with its vanishing point at screen (160, 114) - Diermot's eye level. With a focal length of 200 screen pixels and the eye 1.7 m above the floor
@@ -495,7 +495,7 @@ def png(path, a): Image.fromarray((np.clip(a, 0, 1) * 255 + .5).astype(np.uint8)
 
 def main():
     global ORIG
-    web = sys.argv[1]; ORIG = Image.open(os.path.join(web, 'assets', 'room1', 'bg.png')).convert('RGB'); dst = os.path.join(web, 'handdrawn', 'room1'); src = os.path.join(web, 'assets', 'room1'); os.makedirs(dst, exist_ok=True)
+    web = sys.argv[1]; ORIG = Image.open(os.path.join(web, 'assets', 'room1', 'bg.png')).convert('RGB'); dst = os.path.join(web, 'updated', 'room1'); src = os.path.join(web, 'assets', 'room1'); os.makedirs(dst, exist_ok=True)
     jobs = [lambda: png(f'{dst}/sprite_040f.png', torch_frames()), lambda: png(f'{dst}/sprite_0418.png', fire_frames())] + [lambda n=n, f=f, c=c: png(f'{dst}/{n}.png', cel_sheet(f'{src}/sprites/{n[7:]}.png', f, c)) for n, (f, c) in CAST.items()]
     ps = [multiprocessing.get_context('fork').Process(target=j) for j in jobs]; [p.start() for p in ps]          # these do not depend on the room
     o, P, sid, dx, dy, dm = paint_background(); bg = down(o); png(f'{dst}/bg.png', bg)

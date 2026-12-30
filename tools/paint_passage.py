@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Usage: paint_passage.py <web_dir> [--keep file.npy]    Paints Room 44 (the passage) for the hand-drawn set. Notes: notes/art_direction_rooms.md. The prisoner's sheet (03f2) belongs to sprite_finish.py."""
+"""Usage: paint_passage.py <web_dir> [--keep file.npy]    Paints Room 44 (the passage) for the updated set. Notes: notes/art_direction_rooms.md. The prisoner's sheet (03f2) belongs to sprite_finish.py."""
 from castle_kit import *
 from floor_kit import pave
 from paint_gate import cut
@@ -100,5 +100,5 @@ def main():
     c, x, y = win(176, 0, 228, 52); a = sm(np.maximum(G0[c][..., 0] - G0[c][..., 2] * 2.2, 0), .12, .3)[..., None] * sm(x, 176, 180)[..., None]; o[c] = mix(o[c], G0[c], a * .95); n = 'sprite_'
     fire = np.concatenate([cut(lambda o_: basket(o_, k / 11), 152, 48, 24, 32) for k in range(11)], 1); lights = flames(178, 32, (0, -5, 48, 10), [(x_, 35.8, 2.7, 6.8, k + 1.2) for k, x_ in enumerate(CANDLES)], frames=4)
     finish_plain(None, web, 44, o, {n + '044d': (fire, (-3, -12, 24, 32)), n + '044e': (lights, (0, -5, 48, 10))}, lambda z: z, dict(ambient=.44, lights=[[163, 80, 90, .52], [203, 60, 90, .30]])); glow(web, 44, o, 165, 66, 95, .26, [1101]); from sprite_finish import sheet
-    a = sheet(f'{web}/assets/room44/sprites/0460.png', 9); a[..., :3] *= .6; png(f'{web}/handdrawn/room44/{n}0460.png', a); from lift_light import lift; lift(web, 44)
+    a = sheet(f'{web}/assets/room44/sprites/0460.png', 9); a[..., :3] *= .6; png(f'{web}/updated/room44/{n}0460.png', a); from lift_light import lift; lift(web, 44)
 if __name__ == '__main__': main()

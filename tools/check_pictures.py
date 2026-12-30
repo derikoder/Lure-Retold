@@ -10,7 +10,7 @@ from functools import lru_cache
 import numpy as np, PIL
 from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); LIST = f'{ROOT}/tools/pictures.json'; SUMS = 6; SLIGHT = 1.5      # SLIGHT: the average difference, in shades of 256, up to which a part counts as nearly the same
-ALLEYS = tuple(f'handdrawn/room{n}/' for n in range(21, 26))
+ALLEYS = tuple(f'updated/room{n}/' for n in range(21, 26))
 @lru_cache(2)
 def signs(n):
     """n bytes of fixed random bits (splitmix64: whole numbers only, so the same on every computer)"""
@@ -42,7 +42,7 @@ def system():
     return f'{name}, {platform.machine()}, Python {platform.python_version()}, numpy {np.__version__}, Pillow {PIL.__version__}'
 def main():
     kind = 'original' if '--original-alleys' in sys.argv else 'new'; write = '--write' in sys.argv; ref = json.load(open(LIST)) if os.path.exists(LIST) else dict(pictures={}, new={}, original={})
-    if write: names = sorted(os.path.relpath(f, f'{ROOT}/web').replace(os.sep, '/') for f in glob.glob(f'{ROOT}/web/handdrawn/**/*.png', recursive=True)) + ['assets/intro/title_retold.png', 'assets/map/town.png']
+    if write: names = sorted(os.path.relpath(f, f'{ROOT}/web').replace(os.sep, '/') for f in glob.glob(f'{ROOT}/web/updated/**/*.png', recursive=True)) + ['assets/intro/title_retold.png', 'assets/map/town.png']
     else: want = {**ref['pictures'], **ref[kind]}; names = sorted(want)
     with ProcessPoolExecutor(min(4, os.cpu_count() or 1)) as pool: got = dict(pool.map(measure, names, chunksize=4))
     if write:

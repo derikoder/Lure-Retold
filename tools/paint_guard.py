@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Usage: paint_guard.py <web_dir>    Paints Room 3 (the guard room) for the hand-drawn set as a stage set (paint_stage.py). Notes: notes/art_direction_rooms.md. Run paint_rooms.py for the people and small things first."""
+"""Usage: paint_guard.py <web_dir>    Paints Room 3 (the guard room) for the updated set as a stage set (paint_stage.py). Notes: notes/art_direction_rooms.md. Run paint_rooms.py for the people and small things first."""
 import sys
 from paint_stage import *
 

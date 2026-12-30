@@ -92,10 +92,10 @@ const str = id => ((vmRoomObj || room).strings[id] ?? (typeof anyString === 'fun
 
 // ---------------- art ----------------
 // web/mods/room<N>/manifest.json can replace any picture of a room (bg, fg, layer2 and sprite_<id> sheets); a picture without a replacement stays the original (pick).
-// Graphics styles: besides the original pictures there are a repainted set, "hand-drawn" (web/handdrawn/): a folder with an index.json
+// Graphics styles: besides the original pictures there are a set of updated graphics (web/updated/): a folder with an index.json
 // (the rooms it has) and room<N>/manifest.json in the mods format: same frame and positions, a whole number of times the pixel density (tools/paint_*.py). The set chosen
 // in Settings goes on top of mods/; a room or picture the set does not have shows the original.
-const ART_SETS = { original: null, drawn: 'handdrawn' }, ART_LABEL = { original: 'original', drawn: 'updated' }, ART_ROOMS = {}, ART_PEOPLE = {};
+const ART_SETS = { original: null, drawn: 'updated' }, ART_LABEL = { original: 'original', drawn: 'updated' }, ART_ROOMS = {}, ART_PEOPLE = {};
 let ART = (() => { if (window.__mobile) return 'drawn'; try { const v = localStorage.lureArt; return v in ART_SETS ? v : !v && localStorage.lureUpdatedArt === '0' ? 'original' : 'drawn'; } catch (e) { return 'drawn'; } })();
 async function loadArtIndex() { for (const [k, dir] of Object.entries(ART_SETS)) { ART_ROOMS[k] = []; if (dir) try { const j = await (await fetch(dir + '/index.json', { cache: 'no-store' })).json(); ART_ROOMS[k] = j.rooms || []; ART_PEOPLE[k] = j.people || []; } catch (e) {} } }
 async function artManifest(n) {                                         // mods/ manifest, with the chosen set's pictures on top; file names become full paths

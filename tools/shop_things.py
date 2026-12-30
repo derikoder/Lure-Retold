@@ -88,7 +88,7 @@ def lantern(o, cx, y0, y1, w, W_, C_):
     for v in (-.35, .35): b.line([(cx + f * w, m + v * h + .35 * np.sqrt(1 - f * f)) for f in np.linspace(-1, 1, 10)], .42, C(.46))
     b.poly([(cx - w * .75, y0 + 1.9), (cx, y0 + .5), (cx + w * .75, y0 + 1.9), (cx, y0 + 2.3)], C(.40)); b.line([(cx - w * .7, y0 + 1.8), (cx, y0 + .6)], .3, C(.78)); b.poly([(cx - w * .8, y1 - 1), (cx + w * .8, y1 - 1), (cx + w * .7, y1), (cx - w * .7, y1)], C(.36)); [b.oval(cx + .55 * np.cos(t), y0 + .1 + .55 * np.sin(t), .17, .17, C(.5)) for t in np.arange(12) * np.pi / 6]; o[:] = b.onto(o, .8)
 def clock(o, R, P):
-    """the little house clock: boards of its front, a darker side going back, a shingled gable roof, a hand-painted face"""
+    """the little house clock: boards of its front, a darker side going back, a shingled gable roof, a painted face"""
     C = lambda l, Q_=R: ramp(np.array(l), Q_); K = lambda q, l, s, **z: plank(o, q, R, l, s, **{**dict(chamfer=.25, grainy=1.6), **z}); K([(252.6, 70), (255.2, 70.6), (255.2, 81), (252.6, 81.6)], .17, 301)
     b = Brush(); b.poly([(242, 71), (248, 66), (254.6, 71), (254.6, 81), (242, 81)], C(.20)); o[:] = b.onto(o, .7)
     for k, (a, b_, l) in enumerate(((241.8, 245.3, .60), (245.4, 249.1, .52), (249.2, 252.7, .44))): K([(a, 69.4 if k != 1 else 66.4), (b_, 69.4 if k != 1 else 66.4), (b_, 81.7), (a, 81.7)], l, 302 + k)

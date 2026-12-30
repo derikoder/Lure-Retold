@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Usage: paint_outer.py <web_dir>
-Paints Room 2 (the outer cell) for the hand-drawn set, web/handdrawn/room2/, the way paint_cell.py paints Room 1: a stage set in the original's own space, lit, then painted with the same brushes.
+Paints Room 2 (the outer cell) for the updated set, web/updated/room2/, the way paint_cell.py paints Room 1: a stage set in the original's own space, lit, then painted with the same brushes.
 Art direction: notes/art_direction_room2.md. Run paint_cell.py first (it paints the cast).
 
 Space: vanishing point at screen (161, 55), focal length 200; 22 screen pixels to the metre on the back wall, 9.1 m away. The eye is 2.64 m above the floor and the room 8.64 m wide."""
@@ -296,7 +296,7 @@ def flames(bx, by, seed):
 FBOX = [-4, -14, 24, 26]
 
 def main():
-    web = sys.argv[1]; dst = os.path.join(web, 'handdrawn', 'room2'); os.makedirs(dst, exist_ok=True); S = build(); print('built', flush=True); A, vg = air(S), vignette(S)
+    web = sys.argv[1]; dst = os.path.join(web, 'updated', 'room2'); os.makedirs(dst, exist_ok=True); S = build(); print('built', flush=True); A, vg = air(S), vignette(S)
     def finish(lin): return props(straw_on(paintwork(grade(lin))))
     first = {}
     def straw_on(o):
@@ -323,5 +323,5 @@ def main():
     for T, x in ((T1, 141.9), (T2, 177.9)): L = T - S.P; d2 = (L * L).sum(-1); d = np.sqrt(d2); g = g + np.maximum(((L * N).sum(-1) / d + .3) / 1.3, 0) / (d2 + .5) * np.exp(-d / 3.2) * post_shadow(S.P, T); r2 = (S.gx - x) ** 2 + (S.gy - 68) ** 2; halo = halo + .26 * np.exp(-r2 / 150) + .13 * np.exp(-r2 / 1100)
     g = (1 - np.exp(-g * 2.4)) * (.35 + .9 * (np.repeat(np.repeat(bg, SS, 0), SS, 1) * V(.3, .59, .11)).sum(-1)); g[S.arch[0] | S.arch[1]] *= .3; g[S.post] *= .25; png(f'{dst}/glow.png', down((np.clip(g * .32 + halo, 0, 1) * .55)[..., None] * V(1.0, .55, .20) * np.clip(G.mean(-1, keepdims=True) * 1.6 + np.minimum(halo, 1)[..., None], 0, 1)))
     names = ['bg', 'fg', 'sprite_0412', 'sprite_2712', 'sprite_0408', 'sprite_041e', 'sprite_2714']; man = dict(scale=K, files={k: k + '.png' for k in names}, boxes={'sprite_0412': [px - 42, py - 71, pw, ph], 'sprite_2712': DBOX, 'sprite_0408': FBOX, 'sprite_041e': FBOX, 'sprite_2714': BB}, glow='glow.png', lamps=[1032, 1054], shadows=True)
-    json.dump(man, open(f'{dst}/manifest.json', 'w'), indent=1); ip = os.path.join(web, 'handdrawn', 'index.json'); ix = json.load(open(ip)); ix['rooms'] = sorted(set(ix['rooms']) | {2}); json.dump(ix, open(ip, 'w'))
+    json.dump(man, open(f'{dst}/manifest.json', 'w'), indent=1); ip = os.path.join(web, 'updated', 'index.json'); ix = json.load(open(ip)); ix['rooms'] = sorted(set(ix['rooms']) | {2}); json.dump(ix, open(ip, 'w'))
 if __name__ == '__main__': main()

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Usage: paint_torture.py <web_dir>    Paints Room 4 (the torture room) for the hand-drawn set as a stage set (paint_stage.py). Notes: notes/art_direction_rooms.md. Run paint_rooms.py for the people and small things first."""
+"""Usage: paint_torture.py <web_dir>    Paints Room 4 (the torture room) for the updated set as a stage set (paint_stage.py). Notes: notes/art_direction_rooms.md. Run paint_rooms.py for the people and small things first."""
 import sys
 from paint_stage import *
 WOOD, DARK = (.40, .235, .155), (.27, .155, .075)

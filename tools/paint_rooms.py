@@ -2,7 +2,7 @@
 """Usage: paint_rooms.py <web_dir> <room ...> [--sprites | --bg]   (only the moving things / only the picture and its layers)
        paint_rooms.py <web_dir> --people
        paint_rooms.py <web_dir> <room> --things       (the small things of a room whose picture its own script paints afterwards; until then the original stands in)
-Paints the castle rooms with brickwork (3 4 7 42 43 44 45 46 48) for the hand-drawn set, web/handdrawn/room<N>/. Rooms 1 and 2 are stage sets built from nothing (paint_cell.py, paint_outer.py); these rooms are full of
+Paints the castle rooms with brickwork (3 4 7 42 43 44 45 46 48) for the updated set, web/updated/room<N>/. Rooms 1 and 2 are stage sets built from nothing (paint_cell.py, paint_outer.py); these rooms are full of
 drawn things, so here every stone and object of the original is repainted where it stands: the dither is mixed into the tones it stands for, shapes get smooth contours in their own palette colours, stones get
 faces, relief and mortar with the brushes of room 1, and the colour of every area is finally held to the original's. Notes: notes/art_direction_rooms.md."""
 import sys, os, json
@@ -141,7 +141,7 @@ def original(web, n):
     return r, np.asarray(im.convert('RGB'), f32), L
 def people(web):
     """the townsfolk, the castle's people and Goewin: people/<id>.png"""
-    dst = f'{web}/handdrawn/people'; os.makedirs(dst, exist_ok=True); C = json.load(open(f'{web}/assets/chars.json')); g = json.load(open(f'{web}/assets/goewin/goewin.json')); jobs = [(int(i), f"{web}/assets/room{c['room']}/{c['sprite']}", c['frames']) for i, c in C.items() if int(i) not in (1001, 1002) and (c.get('walk') or {}).get('down') is not None] + [(1007, f'{web}/assets/goewin/goewin.png', g['frames'])]
+    dst = f'{web}/updated/people'; os.makedirs(dst, exist_ok=True); C = json.load(open(f'{web}/assets/chars.json')); g = json.load(open(f'{web}/assets/goewin/goewin.json')); jobs = [(int(i), f"{web}/assets/room{c['room']}/{c['sprite']}", c['frames']) for i, c in C.items() if int(i) not in (1001, 1002) and (c.get('walk') or {}).get('down') is not None] + [(1007, f'{web}/assets/goewin/goewin.png', g['frames'])]
     for i, src, n in jobs:
         if int(i) % 3 == int(os.environ.get('PART', int(i) % 3)): pc.png(f'{dst}/{i}.png', sheet(Image.open(src), n))
 def main():
@@ -150,14 +150,14 @@ def main():
     web = sys.argv[1]; sprites_only = '--sprites' in sys.argv
     for n in [int(a) for a in sys.argv[2:] if a.isdigit()]:
         if n in (3, 4, 7, 42, 43, 44, 45, 46, 48) and '--first' not in sys.argv and '--things' not in sys.argv: print(f'room {n} is a stage set now (paint_guard.py / paint_torture.py / paint_sewer.py / paint_cellar.py / paint_gate.py / paint_kitchen.py / paint_passage.py / paint_hall.py): skipped; --first repaints its people and small things, then run that script again'); continue
-        r, rgb, L = original(web, n); src = f'{web}/assets/room{n}'; dst = f'{web}/handdrawn/room{n}'; os.makedirs(dst, exist_ok=True); files = {}
+        r, rgb, L = original(web, n); src = f'{web}/assets/room{n}'; dst = f'{web}/updated/room{n}'; os.makedirs(dst, exist_ok=True); files = {}
         bg = np.asarray(Image.open(f'{dst}/bg.png').convert('RGB'), f32) / 255 if sprites_only else np.repeat(np.repeat(rgb / 255, K, 0), K, 1) if '--things' in sys.argv else down(paint(rgb, ROOMS[n], n))
         if not sprites_only: pc.png(f'{dst}/bg.png', bg)
         files['bg'] = 'bg.png'
         for k, im in L.items(): pc.png(f'{dst}/{k}.png', np.dstack([bg, down(edge(np.asarray(im)[..., 3] > 127))])); files[k] = f'{k}.png'
         for h in r['hotspots']:
             if not h.get('sprite'): continue
-            k = 'sprite_%04x' % h['id']; files[k] = f'{k}.png'; im = Image.open(f"{src}/{h['sprite']}"); one = f'{web}/handdrawn/room1/{k}.png'
+            k = 'sprite_%04x' % h['id']; files[k] = f'{k}.png'; im = Image.open(f"{src}/{h['sprite']}"); one = f'{web}/updated/room1/{k}.png'
             if h['id'] == 0x3ea and os.path.exists(one): Image.open(one).save(f'{dst}/{k}.png')                                     # the guard is the one painted for room 1
             elif '--bg' not in sys.argv: pc.png(f'{dst}/{k}.png', sheet(im, h['frames']))
         man = {'scale': K, 'files': files, 'shadows': True}
@@ -166,5 +166,5 @@ def main():
         json.dump(man, open(f'{dst}/manifest.json', 'w'), indent=1)
     index(web)
 def index(web):
-    H = f'{web}/handdrawn'; json.dump({'people': sorted((int(f[:-4]) if f[:-4].isdigit() else f[:-4] for f in os.listdir(f'{H}/people')), key=lambda i: (isinstance(i, str), i)) if os.path.isdir(f'{H}/people') else [], 'rooms': sorted(int(d[4:]) for d in os.listdir(f'{web}/handdrawn') if d.startswith('room') and os.path.exists(f'{web}/handdrawn/{d}/manifest.json'))}, open(f'{H}/index.json', 'w'))
+    H = f'{web}/updated'; json.dump({'people': sorted((int(f[:-4]) if f[:-4].isdigit() else f[:-4] for f in os.listdir(f'{H}/people')), key=lambda i: (isinstance(i, str), i)) if os.path.isdir(f'{H}/people') else [], 'rooms': sorted(int(d[4:]) for d in os.listdir(f'{web}/updated') if d.startswith('room') and os.path.exists(f'{web}/updated/{d}/manifest.json'))}, open(f'{H}/index.json', 'w'))
 if __name__ == '__main__': main()
